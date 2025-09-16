@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Supabase Todo App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center font-sans">
+  <div id="auth-container" class="w-full max-w-md bg-white rounded-2xl shadow-lg p-6">
+    <!-- Sign Up -->
+    <div id="signup-page" class="hidden">
+      <h1 class="text-2xl font-bold text-center text-blue-600 mb-6">📝 Create Account</h1>
+      <input id="signup-email" type="email" placeholder="Email"
+        class="w-full mb-3 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+      <input id="signup-password" type="password" placeholder="Password"
+        class="w-full mb-3 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+      <button onclick="signUpUser()"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">Sign Up</button>
+      <p class="mt-3 text-sm text-gray-600 text-center">
+        Already have an account?
+        <button onclick="showLogin()" class="text-blue-600 hover:underline">Login here</button>
+      </p>
+    </div>
+
+    <!-- Login -->
+    <div id="login-page" class="hidden">
+      <h1 class="text-2xl font-bold text-center text-green-600 mb-6">🔑 Login</h1>
+      <input id="login-email" type="email" placeholder="Email"
+        class="w-full mb-3 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none" />
+      <input id="login-password" type="password" placeholder="Password"
+        class="w-full mb-3 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none" />
+      <button onclick="loginUser()"
+        class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">Login</button>
+      <p class="mt-3 text-sm text-gray-600 text-center">
+        Don’t have an account?
+        <button onclick="showSignup()" class="text-green-600 hover:underline">Sign up here</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Todos Dashboard -->
+  <div id="todo-page" class="hidden w-full max-w-md bg-white rounded-2xl shadow-lg p-6">
+    <h1 class="text-2xl font-bold text-center text-purple-600 mb-6">✅ My Todos</h1>
+    <div class="flex gap-2 mb-3">
+      <input id="new-task" type="text" placeholder="Enter new task"
+        class="flex-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" />
+      <button onclick="addTodo()"
+        class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg">Add</button>
+    </div>
+    <button onclick="getTodos()"
+      class="w-full mb-4 bg-gray-600 hover:bg-gray-700 text-white py-2 rounded-lg">Refresh Todos</button>
+    <ul id="todo-list" class="space-y-2"></ul>
+    <button onclick="logoutUser()"
+      class="w-full mt-6 bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg">Logout</button>
+  </div>
+</body>
+</html>
